@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SDSFN7W1PR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SDSFN7W1PR');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8136521447222089"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rules of Shadow Queen Chess: How the Hidden Queen Works</title>
+<meta name="description" content="Complete rules of Shadow Queen Chess: choosing your hidden Shadow Queen, when it is revealed, what stays secret, edge cases, time controls and how to read the move log.">
+<link rel="canonical" href="https://shadowqueenchess.com/rules.html">
+<meta name="theme-color" content="#14223d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314223d'/%3E%3Cpath fill='%23e3bd5f' transform='translate(12 6) scale(.4)' d='M50 4a20 20 0 0 1 13 35c-1 1 0 2 2 3l8 4c3 2 3 6-1 6h-9c1 22 5 36 17 48 4 4 5 8 5 13h4c3 0 4 2 4 4v9c0 3-2 4-4 4H11c-2 0-4-1-4-4v-9c0-2 1-4 4-4h4c0-5 1-9 5-13 12-12 16-26 17-48h-9c-4 0-4-4-1-6l8-4c2-1 3-2 2-3A20 20 0 0 1 50 4Z'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Noto+Sans+Symbols+2&display=swap">
+<style>
+/* Shadow Queen Chess: Navy Bar look (website pages) */
+:root {
+  --navy: #14223d; --text2: #3b4a68; --blue: #1f479f; --blue-dark: #14306f;
+  --sky: #dfe8f8; --floor: #cbd8f0; --line: #b9c6de; --gold-pawn: #e3bd5f; --soft: #f3f6fc;
+  --sq-purple: #6b2fa0; --radius: 10px;
+  --head: 'Playfair Display', Georgia, serif;
+  --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* names the page text already uses */
+  --gold: var(--navy); --gold2: var(--navy); --shadow-light: var(--sq-purple); --shadow-purple: #9b30d0;
+  --text: var(--navy); --text-secondary: var(--text2); --text-dim: #5b6a86;
+  --surface: #fff; --surface2: var(--soft); --border: var(--line);
+  --light-sq: #f0d9b5; --dark-sq: #b58863;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: var(--navy); font: 400 16px/1.6 var(--body); min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--blue); }
+a:hover { color: var(--blue-dark); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Header */
+.site-head { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 3000; padding-top: env(safe-area-inset-top); }
+.head-in { max-width: 1120px; margin: 0 auto; min-height: 60px; padding: 0 8px 0 max(18px, env(safe-area-inset-left));
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.site-head a.brand { min-height: 60px; display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none;
+  font: 700 19px/1.2 var(--head); }
+.site-head .pawn { width: 19px; height: 25px; display: block; flex-shrink: 0; }
+.menu-btn { height: 44px; padding: 0 14px; border: 0; background: none; color: #fff; font: 600 15px var(--body); cursor: pointer; }
+.site-menu { width: 100%; padding: 2px 10px 12px 0; display: none; }
+.site-menu.is-open { display: block; }
+.site-menu a, .site-menu summary { display: flex; align-items: center; min-height: 48px; color: #fff; text-decoration: none;
+  font: 600 16px var(--body); border-top: 1px solid #34456a; }
+.site-menu a:hover { color: #fff; text-decoration: underline; }
+.site-menu a.here { color: var(--gold-pawn); }
+/* on phones the Game items are listed straight in the menu */
+.nav-game summary { display: none; }
+.nav-menu { display: flex; flex-direction: column; }
+
+/* Page body */
+main.page { width: 100%; max-width: 780px; margin: 0 auto; padding: 30px 20px 36px; flex: 1; }
+h1 { font: 700 clamp(30px, 7vw, 44px)/1.12 var(--head); color: var(--navy); margin-bottom: 10px; }
+.lede { font-size: 18px; color: var(--text2); line-height: 1.55; margin-bottom: 22px; }
+h2, .rules-section h3 { font: 700 23px/1.3 var(--head); color: var(--navy); margin: 30px 0 10px; }
+p, li { font-size: 16.5px; line-height: 1.7; color: var(--navy); }
+p + p { margin-top: 10px; }
+ul, ol { padding-left: 22px; margin-top: 8px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 600; }
+.rules-section { margin-bottom: 6px; }
+.rules-section[style] { border-radius: var(--radius) !important; margin-top: 8px; }
+.rules-section[style] h3 { margin-top: 2px; }
+.rules-highlight { color: var(--sq-purple); font-style: italic; }
+.note { font-size: 14px; color: var(--text-dim); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 10px; }
+.toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1.5px solid var(--line);
+  border-radius: 18px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--navy); }
+.toc a:hover { border-color: var(--blue); background: var(--soft); }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 18px; padding: 0 22px;
+  background: var(--blue); color: #fff; border-radius: var(--radius); font: 600 16px var(--body); text-decoration: none; }
+.cta:hover { background: var(--blue-dark); color: #fff; }
+.contact-card { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-top: 14px; }
+.contact-card .big { font-size: 20px; font-weight: 600; }
+
+/* Rule diagrams (board colors unchanged) */
+figure.diagram { margin: 18px auto 8px; max-width: 340px; text-align: center; }
+.dboard { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; border: 4px solid #0d0b0a;
+  border-radius: 2px; position: relative; }
+.dsq { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
+  font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', sans-serif; font-size: clamp(22px, 7.5vw, 32px); line-height: 1; }
+.dsq.l { background: var(--light-sq); } .dsq.d { background: var(--dark-sq); }
+.dsq.from { box-shadow: inset 0 0 0 100px rgba(216,180,90,0.45); }
+.dsq.to   { box-shadow: inset 0 0 0 100px rgba(216,180,90,0.65); }
+.dsq.line { box-shadow: inset 0 0 0 100px rgba(204,136,255,0.35); }
+.dsq.no::after { content: '✕'; position: absolute; color: #c0392b; font-family: Arial, sans-serif; font-weight: 700; font-size: 28px; }
+.dsq .w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 2px rgba(0,0,0,0.6); }
+.dsq .b { color: #111; }
+.dsq .sq-q { color: #fff; text-shadow: 0 0 6px #cc88ff, 0 0 2px #000; }
+.dsq .dot { position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: #9b30d0; box-shadow: 0 0 6px #cc88ff; }
+.dsq .cr, .dsq .cf { position: absolute; font-family: Arial, sans-serif; font-size: 9px; font-weight: 700; opacity: 0.7; }
+.dsq .cr { left: 2px; top: 1px; } .dsq .cf { right: 2px; bottom: 0; }
+.dsq.l .cr, .dsq.l .cf { color: var(--dark-sq); } .dsq.d .cr, .dsq.d .cf { color: var(--light-sq); }
+figcaption { font-size: 14.5px; color: var(--text2); line-height: 1.5; margin-top: 8px; }
+figcaption code, p code, li code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--blue-dark);
+  background: var(--soft); padding: 1px 4px; border-radius: 4px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); background: var(--soft); text-align: center; padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+  font-size: 13.5px; color: var(--text2); }
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; margin-bottom: 6px; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 9px; color: var(--blue); font-weight: 600; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* Home */
+.hero { position: relative; overflow: hidden; background: linear-gradient(var(--sky) 0 calc(100% - 44px), var(--floor) calc(100% - 44px)); }
+.hero-in { position: relative; max-width: 1120px; min-height: 336px; margin: 0 auto; padding: 34px 20px 64px; }
+.hero h1 { width: 52%; max-width: 200px; font-size: 42px; line-height: 1.04; margin: 0; }
+.hero p { width: 50%; max-width: 190px; margin-top: 14px; font-size: 15.5px; line-height: 1.45; color: #2c3d60; }
+.hero-art { position: absolute; right: 0; bottom: 14px; width: 206px; height: 274px; }
+.home { width: 100%; max-width: 1120px; margin: 0 auto; padding: 22px 20px 30px; flex: 1; }
+.start { display: flex; flex-direction: column; gap: 14px; }
+.desc { font-size: 16px; color: var(--text2); }
+.play, .btn { display: flex; align-items: center; justify-content: center; width: 100%; border-radius: var(--radius);
+  text-align: center; text-decoration: none; cursor: pointer; }
+.play { min-height: 60px; background: var(--blue); color: #fff; font: 600 19px var(--body); }
+.play:hover { background: var(--blue-dark); color: #fff; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn { min-height: 52px; padding: 0 14px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font: 600 15.5px var(--body); }
+.btn:hover { border-color: var(--blue); background: var(--soft); color: var(--navy); }
+.start .note { text-align: center; font-size: 14px; }
+.start .note strong { color: var(--sq-purple); }
+.home section h2 { margin-top: 30px; }
+.home section p, .home section li { font-size: 16px; color: var(--navy); }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-weight: 600; font-size: 16px; color: var(--navy); padding: 6px 0; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--blue); }
+.faq details[open] summary::after { content: '–'; }
+.faq details p { margin: 0 0 12px; color: var(--text2); }
+
+@media (max-width: 359px) {
+  .hero h1 { font-size: 35px; }
+  .hero p { font-size: 14.5px; }
+  .hero-art { right: -16px; width: 172px; height: 229px; }
+  .site-head a.brand { font-size: 17px; }
+}
+
+/* Tablet and computer */
+@media (min-width: 800px) {
+  .head-in { flex-wrap: nowrap; padding: 0 24px; }
+  .site-head a.brand { font-size: 22px; }
+  .menu-btn { display: none; }
+  .site-menu, .site-menu.is-open { display: flex; align-items: center; width: auto; gap: 26px; padding: 0; }
+  .site-menu a, .site-menu summary { border: 0; font-size: 15px; min-height: 44px; }
+  .nav-game { position: relative; }
+  .nav-game summary { display: flex; list-style: none; cursor: pointer; user-select: none; }
+  .nav-game summary::-webkit-details-marker { display: none; }
+  .nav-game summary::after { content: '▾'; font-size: 11px; margin-left: 5px; }
+  .nav-menu { display: none; }
+  .nav-game[open] .nav-menu { display: flex; position: absolute; top: calc(100% + 6px); left: -12px; min-width: 190px; padding: 6px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 30px rgba(20,34,61,0.18); }
+  .nav-menu a { color: var(--navy); min-height: 42px; padding: 0 12px; border-radius: 6px; font-size: 15px; }
+  .nav-menu a:hover, .nav-menu a.here { background: var(--soft); color: var(--navy); text-decoration: none; }
+
+  main.page { padding: 44px 24px 48px; }
+
+  .hero-in { min-height: 400px; padding: 80px 24px 60px; }
+  .hero h1 { width: auto; max-width: 600px; font-size: 64px; }
+  .hero p { width: auto; max-width: 430px; margin-top: 20px; font-size: 20px; }
+  .hero-art { right: 72px; width: 276px; height: 366px; }
+  .home { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; padding: 36px 24px 40px; align-items: start; }
+  .start { grid-row: span 2; }
+  .home section.secret h2 { margin-top: 0; }
+  .home section.faq { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="./"><svg class="pawn" viewBox="0 0 100 130" aria-hidden="true"><path fill="#e3bd5f" d="M50 4a20 20 0 0 1 13 35c-1 1 0 2 2 3l8 4c3 2 3 6-1 6h-9c1 22 5 36 17 48 4 4 5 8 5 13h4c3 0 4 2 4 4v9c0 3-2 4-4 4H11c-2 0-4-1-4-4v-9c0-2 1-4 4-4h4c0-5 1-9 5-13 12-12 16-26 17-48h-9c-4 0-4-4-1-6l8-4c2-1 3-2 2-3A20 20 0 0 1 50 4Z"/></svg>Shadow Queen Chess</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <nav class="site-menu" id="site-menu" aria-label="Main"><details class="nav-game"><summary>Game</summary><div class="nav-menu"><a href="game.html?tab=play" data-tab="play">Public Games</a><a href="game.html?tab=private" data-tab="private">Private Game</a><a href="game.html?tab=bot" data-tab="bot">Vs Bot</a><a href="game.html?tab=review" data-tab="review">Review</a></div></details><a href="rules.html" class="here">Rules</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://form.jotform.com/262535289660061" target="_blank" rel="noopener">Feedback</a></nav>
+  </div>
+</header>
+<main class="page">
+<h1>Rules of Shadow Queen Chess</h1>
+<p class="lede">Every rule of chess applies. The only new thing is a secret: one of your ordinary pieces is quietly a queen, and only you know which.</p>
+<div class="toc"><a href="#summary">Summary</a><a href="#activating">Choosing</a><a href="#reveals">Reveals</a><a href="#hidden">Hidden information</a><a href="#edge-cases">Edge cases</a><a href="#notation">Move log</a><a href="#winning">Winning</a><a href="#getting-started">Playing online</a></div>
+
+<div class="rules-section" id="summary"><h3>The Whole Game in Six Lines</h3>
+        <ul>
+          <li><strong style="color:var(--gold2);">Secretly pick one of your pieces</strong> (any pawn, knight, bishop, or rook) as your Shadow Queen. Not your King, not your Queen.</li>
+          <li><strong style="color:var(--gold2);">It hides in plain sight.</strong> While concealed it moves exactly like the piece it appears to be.</li>
+          <li><strong style="color:var(--gold2);">It can also move as a queen at any time.</strong> Doing so reveals it.</li>
+          <li><strong style="color:var(--gold2);">Once revealed, it is a queen</strong> for the rest of the game and cannot go back.</li>
+          <li><strong style="color:var(--gold2);">Your opponent has one too</strong>, and neither of you knows which piece it is.</li>
+          <li><strong style="color:var(--gold2);">Everything else is normal chess.</strong></li>
+        </ul>
+      </div>
+
+      <div class="rules-section">
+        <h3>Shadow Queen Chess</h3>
+        <p>Shadow Queen Chess is standard chess with one secret twist. Before play begins, each player secretly designates one of their own pieces as their <span class="rules-highlight">Shadow Queen</span>. That piece keeps making its ordinary moves, hiding in plain sight, and it can also move and capture as a queen at any time. The moment it does, it is revealed.</p>
+        <p style="margin-top:8px;">Nothing else changes. Openings, endgames, notation, and every standard rule work exactly as they always have. The Shadow Queen is one rule layered on top.</p>
+      </div>
+
+      <div class="rules-section">
+        <h3 id="getting-started">Getting Started</h3>
+        <p><strong style="color:var(--gold2);">🤖 Play vs Bot — start here</strong><br>
+        Go to the <strong>VS Bot</strong> tab, pick a difficulty and a time per move, then click <strong>Start Game vs Bot</strong>. You play White. Click any one of your pieces except the King or Queen to select it, then click <strong style="color:var(--shadow-light);">Activate Shadow Queen</strong> below the board. A purple dot appears on that piece, visible only to you. The Bot plays Black and activates its own Shadow Queen automatically.</p>
+        <p style="margin-top:8px;"><em>Beginner and Easy show their Shadow Queen early and make a forgiving place to learn. Medium and Hard keep theirs hidden and will only break cover when there is something real to win.</em></p>
+
+        <p style="margin-top:12px;"><strong style="color:var(--gold2);">▶ Public Play — find or host an open game</strong><br>
+        Go to the <strong>Public</strong> tab. To host, enter your name, pick a time limit, and click <strong>Host Game</strong>. Your game appears in the list for anyone else on the Public tab. To join, enter your name and tap <strong>Join</strong> next to any open game.</p>
+
+        <p style="margin-top:12px;"><strong style="color:var(--shadow-light);">🔒 Private Games — play someone specific</strong><br>
+        Go to the <strong>Private</strong> tab and click <strong>Create Room as White</strong> (the host always plays White). Copy the <strong>Opponent Link</strong> and send it however you like, by text, email, or anything else. Your opponent opens the link and clicks <strong>Join</strong>, which activates the game as Black. Nothing happens on your side until they do.</p>
+        <p style="margin-top:8px;">Want someone to watch instead? Send the <strong>Spectator Link</strong>. Never send it to either player, because spectators can see <span class="rules-highlight">both hidden Shadow Queens</span> from the first move.</p>
+
+        <p style="margin-top:12px;"><strong style="color:var(--gold2);">📱 A note for iPhone users</strong><br>
+        If you open the site through a link inside another app, such as Gmail, Messages, or the Google app, that app runs the site in a stripped down browser and games may not appear correctly. Press and hold the link and choose <strong>Open in Safari</strong>, or type the address into Safari directly. A laptop has no trouble at all.</p>
+      </div>
+
+      <div class="rules-section">
+        <h3 id="activating">Activating Your Shadow Queen</h3>
+        <p>At the start of the game, click any of your pieces except the King or Queen to select it, then click the <strong style="color:var(--shadow-light);">⬡ Activate Shadow Queen</strong> button below the board. A purple dot appears on that piece. Only you can see it.</p>
+        <ul style="margin-top:8px;">
+          <li>Pawns, knights, bishops, and rooks are all eligible.</li>
+          <li>The King and the Queen are not.</li>
+          <li>You get one Shadow Queen per game, and the choice is locked once activated. You cannot move it to another piece later.</li>
+          <li>Your opponent is activating theirs at the same time, and neither of you is told anything about the other's choice.</li>
+          <li>Spectators can see both Shadow Queens from the start, which is why the Spectator Link must never go to a player.</li>
+        </ul>
+      <figure class="diagram"><div class="dboard" role="img" aria-label="Starting position, White Shadow Queen on g1"><div class="dsq d"><span class="cr">8</span><span class="b">♜︎</span></div><div class="dsq l"><span class="b">♞︎</span></div><div class="dsq d"><span class="b">♝︎</span></div><div class="dsq l"><span class="b">♛︎</span></div><div class="dsq d"><span class="b">♚︎</span></div><div class="dsq l"><span class="b">♝︎</span></div><div class="dsq d"><span class="b">♞︎</span></div><div class="dsq l"><span class="b">♜︎</span></div><div class="dsq l"><span class="cr">7</span><span class="b">♟︎</span></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"><span class="b">♟︎</span></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"><span class="b">♟︎</span></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"><span class="b">♟︎</span></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq d"><span class="cr">6</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">5</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">4</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">3</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">2</span><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq d"><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq d"><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq d"><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq l"><span class="cr">1</span><span class="cf">a</span><span class="w">♖︎</span></div><div class="dsq d"><span class="cf">b</span><span class="w">♘︎</span></div><div class="dsq l"><span class="cf">c</span><span class="w">♗︎</span></div><div class="dsq d"><span class="cf">d</span><span class="w">♕︎</span></div><div class="dsq l"><span class="cf">e</span><span class="w">♔︎</span></div><div class="dsq d"><span class="cf">f</span><span class="w">♗︎</span></div><div class="dsq l"><span class="cf">g</span><span class="w">♘︎</span><span class="dot"></span></div><div class="dsq d"><span class="cf">h</span><span class="w">♖︎</span></div></div><figcaption>White chooses the knight on g1 as its Shadow Queen. The purple dot appears only on White's screen; to Black it is just a knight.</figcaption></figure>
+</div>
+
+      <div class="rules-section">
+        <h3 id="reveals">Reveal Conditions</h3>
+        <p>Your Shadow Queen stays hidden until one of the following happens. There is no way to reveal it voluntarily without making one of these moves, and there is no requirement to ever reveal it at all.</p>
+        <ul style="margin-top:8px;">
+          <li><strong style="color:var(--gold2);">It moves where its disguise could not go.</strong> The plain case. A Shadow Knight slides diagonally, a Shadow Rook cuts across a diagonal, a Shadow Bishop runs down a file. The instant that move is confirmed, the piece is revealed.</li>
+          <li><strong style="color:var(--gold2);">It gives a check only a queen could give.</strong> Subtler. The piece makes a move its disguise could legally make, but that move puts the opponent's King in check along a line only a queen threatens. A Shadow Pawn stepping straight up into the King's file is the clearest example, since an ordinary pawn does not attack straight ahead. The check gives it away, so it is revealed.</li>
+          <li><strong style="color:var(--gold2);">Discovered check.</strong> The Shadow Queen does not move at all. A different piece steps out of its way and the line that opens up delivers a queen-only check. Your own move can expose you this way, and it can also expose your opponent: if moving a piece uncovers <em>their</em> hidden Shadow Queen onto your King, theirs is revealed instead.</li>
+        </ul>
+        <p style="margin-top:8px;"><strong>Upon reveal, the piece permanently converts to a queen on the board. It does not revert. A revealed Shadow Rook can no longer move like a rook.</strong></p>
+      <figure class="diagram"><div class="dboard" role="img" aria-label="Shadow Knight reveals by moving from f3 to f5"><div class="dsq d"><span class="cr">8</span><span class="b">♜︎</span></div><div class="dsq l"></div><div class="dsq d"><span class="b">♝︎</span></div><div class="dsq l"><span class="b">♛︎</span></div><div class="dsq d"><span class="b">♚︎</span></div><div class="dsq l"><span class="b">♝︎</span></div><div class="dsq d"><span class="b">♞︎</span></div><div class="dsq l"><span class="b">♜︎</span></div><div class="dsq l"><span class="cr">7</span><span class="b">♟︎</span></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"><span class="b">♟︎</span></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"><span class="b">♟︎</span></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq d"><span class="cr">6</span></div><div class="dsq l"></div><div class="dsq d"><span class="b">♞︎</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">5</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"><span class="b">♟︎</span></div><div class="dsq d to"><span class="sq-q">♕︎</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">4</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"><span class="w">♙︎</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">3</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d from"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">2</span><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq d"><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq d"></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq d"><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq l"><span class="cr">1</span><span class="cf">a</span><span class="w">♖︎</span></div><div class="dsq d"><span class="cf">b</span><span class="w">♘︎</span></div><div class="dsq l"><span class="cf">c</span><span class="w">♗︎</span></div><div class="dsq d"><span class="cf">d</span><span class="w">♕︎</span></div><div class="dsq l"><span class="cf">e</span><span class="w">♔︎</span></div><div class="dsq d"><span class="cf">f</span><span class="w">♗︎</span></div><div class="dsq l"><span class="cf">g</span></div><div class="dsq d"><span class="cf">h</span><span class="w">♖︎</span></div></div><figcaption>The Shadow Knight on f3 slides straight up to f5, a move no knight can make. It is revealed and becomes a queen. The move log shows <code>Nf3f5=S WS=g1</code>.</figcaption></figure><figure class="diagram"><div class="dboard" role="img" aria-label="Shadow Knight reveals by checking along the e-file"><div class="dsq d"><span class="cr">8</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"><span class="b">♚︎</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">7</span><span class="b">♟︎</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l line"></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq d"><span class="cr">6</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d line"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">5</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l to"><span class="sq-q">♕︎</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">4</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">3</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d from"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">2</span><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"><span class="w">♙︎</span></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq l"><span class="cr">1</span><span class="cf">a</span></div><div class="dsq d"><span class="cf">b</span></div><div class="dsq l"><span class="cf">c</span></div><div class="dsq d"><span class="cf">d</span></div><div class="dsq l"><span class="cf">e</span><span class="w">♔︎</span></div><div class="dsq d"><span class="cf">f</span></div><div class="dsq l"><span class="cf">g</span></div><div class="dsq d"><span class="cf">h</span></div></div><figcaption>The Shadow Knight jumps from f3 to e5, an ordinary knight move. But from e5 it checks the King straight up the file, which only a queen could do, so the check gives it away: <code>Nf3e5=S+</code>.</figcaption></figure>
+</div>
+
+      <div class="rules-section">
+        <h3 id="hidden">What Stays Hidden, and What Leaks</h3>
+        <p><strong style="color:var(--gold2);">Ordinary moves reveal nothing.</strong> A Shadow Queen can move as its disguise for the entire game and never be exposed. Capturing with it, checking with it along a line its disguise normally attacks, and castling with it all behave exactly as they would for an ordinary piece of that type.</p>
+        <p style="margin-top:10px;"><strong style="color:var(--gold2);">Your King cannot walk into a Shadow Queen.</strong> The King may not move onto a square the opponent's hidden Shadow Queen could attack, exactly as it may not move into ordinary check. The software simply refuses the move. There is no message and no explanation, and the piece just will not go there.</p>
+        <p style="margin-top:8px;"><em>This is not a bug. It is the one place in the game where hidden information leaks, and it leaks on purpose.</em></p>
+        <p style="margin-top:8px;">What you have learned is that some piece capable of queen movement covers that square. What you have not learned is which piece. If you pay attention across several turns, the blocked squares start to triangulate, and a careful player can narrow the field without ever forcing a reveal. Reading those refusals is a real skill in this game.</p>
+        <p style="margin-top:10px;"><strong style="color:var(--gold2);">Protection is silent for the owner too.</strong> When your Shadow Queen blocks an opponent's King this way, you are not notified either. You will only notice that they tried something and it did not happen.</p>
+      <figure class="diagram"><div class="dboard" role="img" aria-label="Black king cannot move to d8 because of a hidden Shadow Queen"><div class="dsq d"><span class="cr">8</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l no"></div><div class="dsq d"><span class="b">♚︎</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">7</span><span class="b">♟︎</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d line"></div><div class="dsq l"></div><div class="dsq d"><span class="b">♟︎</span></div><div class="dsq l"><span class="b">♟︎</span></div><div class="dsq d"></div><div class="dsq d"><span class="cr">6</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l line"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">5</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d line"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">4</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"><span class="w">♘︎</span><span class="dot"></span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq l"><span class="cr">3</span></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq d"><span class="cr">2</span><span class="w">♙︎</span></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"></div><div class="dsq d"></div><div class="dsq l"><span class="w">♙︎</span></div><div class="dsq l"><span class="cr">1</span><span class="cf">a</span></div><div class="dsq d"><span class="cf">b</span></div><div class="dsq l"><span class="cf">c</span></div><div class="dsq d"><span class="cf">d</span></div><div class="dsq l"><span class="cf">e</span><span class="w">♔︎</span></div><div class="dsq d"><span class="cf">f</span></div><div class="dsq l"><span class="cf">g</span></div><div class="dsq d"><span class="cf">h</span></div></div><figcaption>Black to move. Nothing Black can see attacks d8, yet the King cannot step there: White's hidden Shadow Queen is the knight on d4, and its queen line runs up the open d-file. The move is simply refused. Black learns that something covers d8, but not which piece.</figcaption></figure>
+</div>
+
+      <div class="rules-section">
+        <h3 id="edge-cases">Edge Cases</h3>
+        <p>The situations players ask about most, answered plainly.</p>
+        <p style="margin-top:10px;"><strong style="color:var(--gold2);">A hidden Shadow Queen that gets captured.</strong> It is not disclosed during the game, not even to the player who captured it, and nothing in the move log gives it away. Only when the game ends does the move log show where both Shadow Queens started, including one that was captured while still hidden.</p>
+        <p style="margin-top:10px;"><strong style="color:var(--gold2);">Castling.</strong> Castling with a rook that is secretly your Shadow Queen is allowed, and it does not reveal anything. The castle looks completely ordinary from the other side of the board.</p>
+        <p style="margin-top:10px;"><strong style="color:var(--gold2);">Promotion.</strong> A pawn that is secretly your Shadow Queen promotes on reaching the eighth rank, and it becomes a queen automatically rather than offering you the usual choice. Since it is a queen on the board from that moment, it is revealed. Any other pawn promotes normally, with the choice of piece left to you.</p>
+        <p style="margin-top:10px;"><strong style="color:var(--gold2);">Stalemate.</strong> A hidden Shadow Queen counts for stalemate. If your opponent's King has no legal move only because your concealed Shadow Queen covers the escape squares, and the King is not in check, the game is a draw.</p>
+        <p style="margin-top:8px;">Worth thinking about before you get greedy in an endgame. A queen you have deliberately kept secret is still a queen taking away squares, and it is entirely possible to stalemate a won position with a piece your opponent could not see and you had half forgotten about.</p>
+        <p style="margin-top:10px;"><strong style="color:var(--gold2);">Declining to activate.</strong> You cannot. Every player designates a Shadow Queen before play begins. There is no opting out and no way to start the game without one, so if you are waiting for something to happen and nothing is, check that you have activated.</p>
+      </div>
+
+      <div class="rules-section">
+        <h3 id="time">Time Controls</h3>
+        <p>Each side gets a total time bank, set when the game is created, that counts down only on your own turn. Run it out and you lose on time, the same as with a physical chess clock.</p>
+        <p style="margin-top:8px;"><strong style="color:var(--shadow-light);">Increment</strong> adds a few seconds back to your own clock after every move you make. It is optional and defaults to zero, and it is what makes fast games playable. Without it, a small time bank simply punishes anyone who stops to think.</p>
+        <p style="margin-top:8px;">If you are setting a <strong>Custom</strong> time, enter the bank in minutes and the increment in seconds. Rough guide:</p>
+        <ul>
+          <li><strong>Classical</strong> — 180 to 360 minutes, 0 second increment</li>
+          <li><strong>Rapid</strong> — 20 to 60 minutes, 0 to 30 second increment</li>
+          <li><strong>Blitz</strong> — 5 to 10 minutes, 2 to 5 second increment</li>
+          <li><strong>Bullet</strong> — 1 to 2 minutes, 0 to 2 second increment</li>
+        </ul>
+        <p style="margin-top:8px;">Shadow Queen Chess rewards thinking about what your opponent has not shown you, so slower controls tend to suit it better than bullet. Bullet is fun, but the deception mostly evaporates when nobody has time to read anything.</p>
+      </div>
+
+      <div class="rules-section">
+        <h3 id="notation">Reading the Move Log</h3>
+        <p>Moves are written in standard chess notation, with a few marks for Shadow Queens. Nothing in the log ever gives away a Shadow Queen that is still hidden.</p>
+        <ul>
+          <li><strong style="color:var(--gold2);">Nf3</strong> — a hidden Shadow Queen moving as its disguise looks like any other move.</li>
+          <li><strong style="color:var(--gold2);">Nf3g3=S</strong> — a reveal: the square it left, the square it moved to, then <strong>=S</strong>. A Shadow Queen pawn promoting is written the same way, such as <strong>h7h8=S</strong>.</li>
+          <li><strong style="color:var(--gold2);">Be2 S@c5</strong> — a move that exposes the opponent's Shadow Queen where it stands, here on c5.</li>
+          <li><strong style="color:var(--gold2);">Sxf7#</strong> — once revealed, a Shadow Queen is written <strong>S</strong>, so it is never confused with the real queen (<strong>Q</strong>).</li>
+          <li><strong style="color:var(--gold2);">WS=g1 · BS=a7</strong> — the square White's or Black's Shadow Queen started on. It appears right after that Shadow Queen reveals, or when the game ends.</li>
+        </ul>
+        <p style="margin-top:8px;">To study a game, tap <strong>Copy moves</strong> above the move log, then paste it into the <strong>Review</strong> tab. There you can step through the moves, draw arrows and circles, and try other moves. Nothing there is saved.</p>
+      </div>
+
+      <div class="rules-section">
+        <h3 id="winning">Winning</h3>
+        <p>All standard chess conditions apply without modification: checkmate, resignation, timeout, stalemate, and threefold repetition. The Shadow Queen does not add or remove any way to end a game.</p>
+        <p style="margin-top:8px;">It does change how games are won. A revealed Shadow Queen can deliver checkmate, and a concealed one can build a position the opponent never sees coming. The whole variant lives in that gap between what is on the board and what your opponent believes is on the board.</p>
+        <p style="margin-top:10px;"><em>Questions, bugs, or ideas? Use the Feedback button on the game screen, or reach us on the <a href="contact.html">Contact</a> page.</em></p>
+      </div>
+
+    
+<p style="margin-top:22px;"><a class="cta" href="game.html">Play Shadow Queen Chess ▸</a></p>
+</main>
+<footer class="site-footer">
+  <nav><a href="./">Home</a><a href="game.html">Play</a><a href="rules.html">Rules</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="https://form.jotform.com/262535289660061" target="_blank" rel="noopener">Feedback</a></nav>
+  <div>© 2026 Shadow Queen Chess · Patent Pending</div>
+</footer>
+<script>
+  // Phone menu: open and close. Game menu (computer): close when clicking anywhere else.
+  (function () {
+    var btn = document.querySelector('.site-head .menu-btn'), nav = document.getElementById('site-menu');
+    var wide = window.matchMedia('(min-width: 800px)');
+    function set(open) {
+      nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu';
+      // On phones the Game items are listed straight in the menu, so their group stays open.
+      nav.querySelectorAll('details.nav-game').forEach(function (d) { d.open = open && !wide.matches; });
+    }
+    if (btn && nav) {
+      btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+    }
+    document.addEventListener('click', function (e) {
+      if (!window.matchMedia('(min-width: 800px)').matches) return;
+      document.querySelectorAll('details.nav-game[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    });
+  })();
+</script>
+</body>
+</html>
